@@ -32,20 +32,17 @@ export default function Scrapbook() {
   const [showLibrary, setShowLibrary] = useState(false);
   const [open, setOpen] = useState(false);
   const [secret, setSecret] = useState(false);
+  const [back, setBack] = useState(false);
 
   if (!loaded) return <div className="loading">Opening your scrapbook…</div>;
 
-  if (!open)
+    if (!open)
     return (
       <main className="cover">
-        <div className="book">
-          {["star", "cloud", "bunny", "cherry"].map((n) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={n} className={`trim ${n}`} src={`/assets/kawaii/${n}.svg`} alt="" />
-          ))}
-          <h1>Our 2026 Recap</h1>
-          <p>365 days, countless memories, one little book.</p>
-          <button className="primary" onClick={() => setOpen(true)}>Open Our Scrapbook</button>
+        <div className="art">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/assets/landing/cover.png" alt="Our Recap, lets see our journey" />
+          <button className="open-btn" aria-label="Open our scrapbook" onClick={() => setOpen(true)} />
           <button className="seal" aria-label="A tiny heart" onClick={() => setSecret(!secret)}>♥</button>
           {secret && <div className="secret" role="status">Of all the days this year, my favourites were the ordinary ones with you. ♡</div>}
         </div>
@@ -86,14 +83,23 @@ export default function Scrapbook() {
   const update = (c: Partial<ScrapbookElement>) => selected && updateElement(activeMonth, selected.id, c);
 
   return (
-    <main className="editor">
+    <main className={back ? "editor back" : "editor"}>
       <header>
         <button onClick={() => setOpen(false)}>2026</button>
         <nav aria-label="Months">
           {state.months.map((m) => (
-            <button key={m.id} className={m.id === activeMonth ? "on" : ""}
-              onClick={() => { setActiveMonth(m.id); setSelection(null); }}>{m.name.slice(0, 3)}</button>
-          ))}
+          <button
+            key={m.id}
+            className={m.id === activeMonth ? "on" : ""}
+            onClick={() => {
+              setBack(state.months.indexOf(m) < state.months.indexOf(month));
+              setActiveMonth(m.id);
+              setSelection(null);
+            }}
+          >
+            {m.name.slice(0, 3)}
+          </button>
+        ))}
           <Letter />
         </nav>
       </header>

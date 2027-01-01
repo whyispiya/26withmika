@@ -41,8 +41,8 @@ header,nav{display:flex;gap:6px;min-width:0}nav{overflow-x:auto;margin:auto}
 .warn{margin:0;font-size:13px;color:#a02c2c;text-align:center}
 @media(max-width:700px){.panel{inset:auto 0 0;width:auto;max-height:38dvh}.editor:has(.panel){padding-bottom:39dvh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-.page.january{background:radial-gradient(#fff 3px,transparent 4px) 0 0/34px 34px,#f9e6ec}
-.page.february{background:repeating-linear-gradient(transparent 0 31px,#8a6a7022 31px 32px),#f4dde4}
+.page.january{background-image:url("/assets/background/january.jpg")center/cover}
+.page.february{background-image:url("/assets/background/february.jpg")center/cover}
 .page.march{background:linear-gradient(90deg,#fff8 1px,transparent 1px) 0 0/28px 28px,linear-gradient(#fff8 1px,transparent 1px) 0 0/28px 28px,#e6eedb}
 .page.april{background:repeating-linear-gradient(45deg,#fff5 0 12px,transparent 12px 28px),#f8eec6}
 .page.may{background:radial-gradient(#fff 3px,transparent 4px) 0 0/34px 34px,#f6dfe8}
@@ -90,3 +90,36 @@ h1,.page h2,.primary{font-family:var(--font-title),cursive;font-weight:400}
 .letter{margin:auto;width:min(620px,100%);padding:36px 30px;white-space:normal;text-align:left;font-size:22px;line-height:1.5;background:#fffdf8;border:2px dashed #f0a9bd;border-radius:18px;box-shadow:0 0 0 10px #fff,0 16px 40px #7a556040}
 .letter h2{margin-top:0;color:#d85f86}
 .letter .sign{text-align:right}
+
+/* picture backgrounds */
+.editor .page.january{background:url("/assets/background/january.jpg") center/cover,#fffdf8}
+.editor .page.february{background:url("/assets/background/february.jpg") center/cover,#fffdf8}
+.editor .page.march{background:url("/assets/background/march.jpg") center/cover,#fffdf8}
+.editor .page.april{background:url("/assets/background/april.jpg") center/cover,#fffdf8}
+.editor .page.may{background:url("/assets/background/may.jpg") center/cover,#fffdf8}
+.editor .page.june{background:url("/assets/background/june.jpg") center/cover,#fffdf8}
+.editor .page.july{background:url("/assets/background/july.jpg") center/cover,#fffdf8}
+.editor .page.august{background:url("/assets/background/august.jpg") center/cover,#fffdf8}
+.editor .page.september{background:url("/assets/background/september.jpg") center/cover,#fffdf8}
+.editor .page.october{background:url("/assets/background/october.jpg") center/cover,#fffdf8}
+.editor .page.november{background:url("/assets/background/november.jpg") center/cover,#fffdf8}
+.editor .page.december{background:url("/assets/background/december.jpg") center/cover,#fffdf8}
+
+.editor .page::before,
+.editor .page::after{display:none}
+
+/* landing page */
+.cover{padding:0;overflow:hidden;background:url("/assets/landing/wallpaper.png") center/cover}
+.art{position:relative;width:min(100vw,56.25dvh);aspect-ratio:9/16;animation:in .9s ease both}
+.art img{width:100%;height:100%;display:block}
+.open-btn{position:absolute;left:27.4%;top:50.36%;width:45.2%;height:6.25%;padding:0;border:0;border-radius:0;box-shadow:none;background:url("/assets/landing/button.png") 50% 53.72% / 221.31% auto no-repeat;transition:scale .2s}
+.open-btn:hover,.open-btn:focus-visible{scale:1.08}
+.art .seal{border:0;background:none;box-shadow:none}
+
+/* page sliding */
+.editor{overflow:hidden}
+.editor .page{transform-origin:bottom center;animation:slide-next .55s cubic-bezier(.22,.9,.3,1) backwards}
+.editor.back .page{animation-name:slide-prev}
+@keyframes slide-next{from{transform:translateX(105%) rotate(4deg)}}
+@keyframes slide-prev{from{transform:translateX(-105%) rotate(-4deg)}}
+.letter-page{animation:slide-next .55s ease backwards}
